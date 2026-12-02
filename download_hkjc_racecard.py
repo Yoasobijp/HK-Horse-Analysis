@@ -71,7 +71,7 @@ def main() -> int:
         description="從香港賽馬會排位頁下載指定日期的所有賽事出賽馬匹及往績 PDF。"
     )
     parser.add_argument("--date", help="賽事日期，格式 YYYYMMDD；預設為香港今天")
-    parser.add_argument("--output-dir", default="/Data/ ", help="保存目錄（預設：/DATA）")
+    parser.add_argument("--output-dir", default=" ", help="保存目錄（預設：/DATA）")
     parser.add_argument("--force", action="store_true", help="覆寫已存在的同名檔案")
     parser.add_argument("--timeout", type=int, default=30, help="每次網路請求逾時秒數（預設：30）")
     args = parser.parse_args()
@@ -108,9 +108,9 @@ def main() -> int:
         )
         return 2
 
-    if output_file.exists() and not args.force:
-        print(f"檔案已存在，為免覆寫而跳過：{output_file}\n如要重新下載，請加 --force")
-        return 0
+#    if output_file.exists() and not args.force:
+#        print(f"檔案已存在，為免覆寫而跳過：{output_file}\n如要重新下載，請加 --force")
+#        return 0
 
     try:
         pdf_bytes, content_type = get_bytes(matching[0], args.timeout)

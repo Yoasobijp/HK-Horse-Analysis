@@ -34,6 +34,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes"
           else
-            git commit -m "chore(data): HKJC racecard download $(date -u +%F)"
+#            git commit -m "chore(data): HKJC racecard download $(date -u +%F)"
             git push
           fi        
